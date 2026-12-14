@@ -774,11 +774,14 @@ class YtDlpEngine:
         pl = item.pl
         if self.done_index is None or pl.state is None or not pl.folder:
             return False
+        known = pl.state.track(item.key) or {}
+        if known.get("refresh"):
+            return False                  # reset: download it, don't copy the old one in
         target_dir = self.output_dir / pl.folder
         src = self.done_index.find(self.provider, item.entry.get("id"), not_in=target_dir)
         if src is None:
             return False
-        plan = plan_for(pl.state, pl.state.track(item.key) or {})
+        plan = plan_for(pl.state, known)
         try:
             path = copy_track(src, target_dir / (plan.name or src.name), plan.tags)
         except OSError as e:

@@ -243,3 +243,10 @@ def test_song_in_two_playlists_is_downloaded_once(tmp_path):
     assert fake.downloaded == ["id9"]                          # id3 was copied, not fetched
     copied = tmp_path / "Second" / "(0001) Song 3.mp3"
     assert copied.read_bytes().endswith(b"spotdl")
+
+    # Reset Second: spotdl fetches Song 3 anew rather than it being copied in.
+    StateStore(tmp_path).open("spotify", other).reset()
+    again = FakeSpotdl(tmp_path / "Second", listing)
+    run_spotify(tmp_path, again, other)
+    assert sorted(again.downloaded) == ["id3", "id9"]
+    assert "refresh" not in StateStore(tmp_path).open("spotify", other).track("id3")

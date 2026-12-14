@@ -276,6 +276,20 @@ def test_track_in_two_playlists_is_downloaded_once_and_retagged(tmp_path):
     assert str(tags["TSOT"]) == "(0001) T5" and str(tags["TIT2"]) == "T5"
     assert store2.open("soundcloud", other).track("5")["status"] == DONE
 
+    # A reset of the second playlist downloads "5" again instead of copying it
+    # back in from Test Set, and the old copy stays until the new one is in.
+    StateStore(tmp_path).open("soundcloud", other).reset()
+    fake3 = FakeYdl(tmp_path, {})
+    engine3, store3 = make_engine(tmp_path, fake3)
+    engine3.done_index = DoneIndex(StateStore(tmp_path))
+    engine3._resolve = lambda pl: (second, "Second Set")      # type: ignore[method-assign]
+    [result] = engine3.run([other])
+    assert result.code == CODE_OK
+    assert sorted(fake3.calls) == ["21", "22", "5"]
+    t5 = store3.open("soundcloud", other).track("5")
+    assert t5["status"] == DONE and "refresh" not in t5
+    assert copied.is_file()
+
 
 def test_first_sight_imports_legacy_archive_and_existing_files(tmp_path):
     key = playlist_key("soundcloud", LINK)

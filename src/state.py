@@ -306,6 +306,7 @@ class PlaylistState:
             t["status"] = status
             if status == DONE:
                 t["error"] = ""
+                t.pop("refresh", None)
                 if file:
                     t["file"] = self._rel(file)
                     # A new file: its tags and volume haven't been seen to yet,
@@ -375,10 +376,14 @@ class PlaylistState:
         which is why each track still remembers its old file: a replacement
         under a new name can then take the old copy's place instead of
         leaving it behind as a duplicate.
+
+        `refresh` marks each track until it is downloaded again: a reset used
+        to be answered by copying the song in from another playlist that had
+        it, so a song that lives in two playlists was never refreshed.
         """
         with self._lock:
             for t in self.data["tracks"].values():
-                t.update(status=PENDING, error="", attempts=0, updated_at=None)
+                t.update(status=PENDING, error="", attempts=0, updated_at=None, refresh=True)
             now = time.time()
             self.data["reset_at"] = now
             self.data["updated_at"] = now
