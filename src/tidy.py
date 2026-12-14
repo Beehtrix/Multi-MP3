@@ -193,7 +193,8 @@ def song_for(provider: str, t: dict[str, Any]) -> tuple[str, str | None]:
 def plan_for(st: PlaylistState, t: dict[str, Any], fallback_title: str = "") -> Plan:
     provider = st.provider
     # Spotify albums are numbered by track number; artist pages and single
-    # tracks have no number at all (file_index None) and keep their names.
+    # tracks have no number at all (file_index None): their order means
+    # nothing, so they are named after the song alone (see below).
     number = t.get("file_index") if provider == "spotify" else t.get("index")
     title, artist = song_for(provider, t)
     title = known(title) or known(fallback_title)
@@ -217,6 +218,15 @@ def plan_for(st: PlaylistState, t: dict[str, Any], fallback_title: str = "") -> 
     if number and title:
         tags["TSOT"] = sort_title(int(number), title)
         name = file_name(int(number), title)
+    elif provider == "spotify" and title:
+        # They used to keep spotdl's "Song - Artist.mp3". "Song.mp3" now, like
+        # every other file, unless another song in the record has the same
+        # title (an artist page's two "Intro"s): those keep the artist, or
+        # tidying would rename them over each other on every run.
+        same = sum(1 for o in st.ordered() if _norm(str(o.get("title") or "")) == _norm(title))
+        artists = ", ".join(a for a in (t.get("artists") or []) if a)
+        label = f"{title} - {artists}" if same > 1 and artists else title
+        name = f"{safe_filename(label) or 'Track'}.mp3"
     return Plan(name, tags)
 
 

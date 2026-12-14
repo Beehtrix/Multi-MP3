@@ -209,7 +209,19 @@ class SpotifyDownloader(BaseDownloader):
                     by_name.setdefault(_norm(_LEADING_NUMBER.sub("", p.stem)), p)
         except OSError:
             return {}
-        return {t["key"]: by_name[k] for t in tracks if (k := self._name_key(t)) in by_name}
+        found = {t["key"]: by_name[k] for t in tracks if (k := self._name_key(t)) in by_name}
+        # Tidied files are named after the song alone ("Song.mp3", plan_for):
+        # match those by title, where exactly one track has that title.
+        titles: dict[str, list[str]] = {}
+        for t in tracks:
+            titles.setdefault(_norm(str(t.get("title") or "")), []).append(t["key"])
+        taken = set(found.values())
+        for k, keys in titles.items():
+            hit = by_name.get(k)
+            if k and len(keys) == 1 and keys[0] not in found and hit is not None and hit not in taken:
+                found[keys[0]] = hit
+                taken.add(hit)
+        return found
 
     # ── Progress record ──────────────────────────────────────────────
 
