@@ -37,6 +37,25 @@ def test_link_kind_and_folder_name():
     assert spotdl_folder_name('AC/DC: "Best" <Of>?') == "ACDC- 'Best' Of"
 
 
+def _mkdir_raw(path):
+    """A folder whose name ends in a space or a dot: Windows trims those from a
+    normal path, so make it through the \\\\?\\ prefix, which keeps the name
+    (os.path.abspath would trim it too: join the parent's absolute path instead)."""
+    os.mkdir("\\\\?\\" + os.path.join(os.path.abspath(path.parent), path.name) if os.name == "nt" else path)
+
+
+def test_find_folder_finds_a_name_ending_in_a_space_or_dot(tmp_path):
+    _mkdir_raw(tmp_path / "Summer better sound like this ")
+    _mkdir_raw(tmp_path / "Vol. 2.")
+    (tmp_path / "Other").mkdir()
+    d = SpotifyDownloader(tmp_path, LOG)
+    assert d.find_folder("Summer better sound like this ") == "Summer better sound like this "
+    assert d.find_folder("summer better sound like this") == "Summer better sound like this "
+    assert d.find_folder("Vol. 2") == "Vol. 2."
+    assert d.find_folder("other") == "Other"
+    assert d.find_folder("New one") == "New one"
+
+
 def test_runner_is_launched_isolated(tmp_path, monkeypatch):
     # Without -I the runner's own folder shadows spotdl's `soundcloud` library
     # with our soundcloud.py, and spotdl dies on import.
