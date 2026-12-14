@@ -147,6 +147,19 @@ def cleanup(output_dir: Path, busy: bool = False, error_age_days: int = 30) -> d
         for pattern in ("*/.*.finishing", "*/.*.copying"):
             for p in output_dir.glob(pattern):
                 rm(p)
+        # spotdl killed mid-song leaves its download (.webm) and cover art
+        # (.webp) beside the MP3s, and never comes back for them. A day old,
+        # so a spotdl run still going in another process keeps its files.
+        # Only those two extensions, only in playlist folders: never an MP3.
+        day_ago = time.time() - 86400
+        for pattern in ("*/*.webm", "*/*.webp"):
+            for p in output_dir.glob(pattern):
+                try:
+                    if (not p.parent.name.startswith(".") and p.is_file()
+                            and p.stat().st_mtime < day_ago):
+                        rm(p)
+                except OSError:
+                    pass
     partial = output_dir / ".partial"
     if not busy and partial.is_dir():
         for p in list(partial.rglob("*")):
