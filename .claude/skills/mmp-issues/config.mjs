@@ -166,3 +166,4 @@ export function boardFields(labels) {
     Kind: kind && kind[0].toUpperCase() + kind.slice(1),
   };
 }
+export const RESEARCH_SKILL = true;                             // true: every sync brings the overnight research skill (paced by the 5-hour limit, files findings as issues awaiting a decision)
