@@ -1,5 +1,6 @@
 """Names, tags and folder tidying for Apple Music — offline."""
 
+import logging
 import os
 import time
 
@@ -84,6 +85,31 @@ def test_plan_leaves_spotify_album_tags_alone(tmp_path):
     plan = plan_for(st, st.track("a") or {})
     assert plan.tags == {"TIT2": "Krazy (Save Me)", "TSOT": "(0004) Krazy (Save Me)"}
     assert plan.name == "(0004) Krazy (Save Me).mp3"
+
+
+def test_plan_names_spotify_songs_without_a_position_after_the_song(tmp_path):
+    # Artist pages and single tracks: no position, so no number and no sort
+    # title, but "Song.mp3" rather than spotdl's "Song - Artist.mp3".
+    st = StateStore(tmp_path).open("spotify", "https://open.spotify.com/artist/x")
+    st.update_meta(name="Someone", folder="Someone")
+    st.sync_tracks([{"key": "a", "index": 1, "file_index": None, "title": "Lights", "artists": ["Someone"]},
+                    {"key": "b", "index": 2, "file_index": None, "title": "Intro", "artists": ["Someone"]},
+                    {"key": "c", "index": 3, "file_index": None, "title": "Intro", "artists": ["Someone", "B"]}])
+    plan = plan_for(st, st.track("a") or {})
+    assert plan.name == "Lights.mp3" and plan.tags == {"TIT2": "Lights"}
+    assert plan_for(st, st.track("b") or {}).name == "Intro - Someone.mp3"
+    assert plan_for(st, st.track("c") or {}).name == "Intro - Someone, B.mp3"
+
+
+def test_spotify_artist_page_files_are_found_again_after_tidying(tmp_path):
+    from src.downloaders.spotify import SpotifyDownloader
+    d = SpotifyDownloader(tmp_path, logging.getLogger("t"))
+    _mp3(tmp_path / "Someone" / "Lights.mp3")
+    _mp3(tmp_path / "Someone" / "Dark - Someone.mp3")
+    tracks = [{"key": "a", "title": "Lights", "artists": ["Someone"], "file_index": None},
+              {"key": "b", "title": "Dark", "artists": ["Someone"], "file_index": None}]
+    found = d.match_files("Someone", tracks)
+    assert found["a"].name == "Lights.mp3" and found["b"].name == "Dark - Someone.mp3"
 
 
 def test_name_matching_covers_every_naming_scheme():

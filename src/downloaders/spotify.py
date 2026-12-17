@@ -1,5 +1,6 @@
 import json
 import logging
+import os
 import re
 from collections.abc import Callable
 from datetime import datetime
@@ -163,17 +164,30 @@ class SpotifyDownloader(BaseDownloader):
         candidates = [spotdl_folder_name(name),
                       "".join(c for c in name if c not in '<>:"/\\|?*').strip(),
                       name.strip()]
+        folders = self._folders()
         for c in candidates:
-            if c and (self.output_dir / c).is_dir():
+            if c and c in folders:
                 return c
-        try:
-            existing = {p.name.lower(): p.name for p in self.output_dir.iterdir() if p.is_dir()}
-        except OSError:
-            existing = {}
-        for c in candidates:
-            if c and c.lower() in existing:
-                return existing[c.lower()]
+        # Then ignoring case, then also ignoring trailing spaces and dots: an
+        # older run left "Summer better sound like this " (trailing space)
+        # while every candidate is stripped, so the playlist got a second
+        # folder and downloaded again.
+        for key in (str.lower, lambda s: s.rstrip(" .").lower()):
+            existing = {key(f): f for f in sorted(folders)}
+            for c in candidates:
+                if c and key(c) in existing:
+                    return existing[key(c)]
         return candidates[0]
+
+    def _folders(self) -> set[str]:
+        """The folders in output_dir. os.scandir, not Path.is_dir(): on Windows
+        is_dir() is False for a name ending in a space or a dot (Windows trims
+        them from the path), but the directory entry still says it's a folder."""
+        try:
+            with os.scandir(self.output_dir) as it:
+                return {e.name for e in it if e.is_dir()}
+        except OSError:
+            return set()
 
     @staticmethod
     def _name_key(track: dict[str, Any]) -> str:
@@ -195,7 +209,19 @@ class SpotifyDownloader(BaseDownloader):
                     by_name.setdefault(_norm(_LEADING_NUMBER.sub("", p.stem)), p)
         except OSError:
             return {}
-        return {t["key"]: by_name[k] for t in tracks if (k := self._name_key(t)) in by_name}
+        found = {t["key"]: by_name[k] for t in tracks if (k := self._name_key(t)) in by_name}
+        # Tidied files are named after the song alone ("Song.mp3", plan_for):
+        # match those by title, where exactly one track has that title.
+        titles: dict[str, list[str]] = {}
+        for t in tracks:
+            titles.setdefault(_norm(str(t.get("title") or "")), []).append(t["key"])
+        taken = set(found.values())
+        for k, keys in titles.items():
+            hit = by_name.get(k)
+            if k and len(keys) == 1 and keys[0] not in found and hit is not None and hit not in taken:
+                found[keys[0]] = hit
+                taken.add(hit)
+        return found
 
     # ── Progress record ──────────────────────────────────────────────
 

@@ -239,8 +239,8 @@ class Coordinator:
         target_dir = self.output_dir / folder
         copied = 0
         for t in st.ordered():
-            if t.get("status") in (DONE, UNAVAILABLE) or not t.get("id"):
-                continue
+            if t.get("status") in (DONE, UNAVAILABLE) or not t.get("id") or t.get("refresh"):
+                continue                  # (refresh: reset, so spotdl fetches it anew)
             src = self.done_index.find("spotify", t["id"], not_in=target_dir)
             if src is None:
                 continue
