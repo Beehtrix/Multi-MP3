@@ -1,9 +1,9 @@
 {
-  "version": "0.23.0",
-  "commit": "a67d053",
+  "version": "0.24.0",
+  "commit": "374999b",
   "prefix": "mmp",
   "design": false,
-  "syncedAt": "2026-12-11",
+  "syncedAt": "2026-12-17",
   "files": {
     ".claude/skills/mmp-issues/blocked-sheet.mjs": "1940d07d829a394a",
     ".claude/skills/mmp-issues/board-cache.mjs": "eb829bd81ea2400d",
@@ -17,7 +17,7 @@
     ".claude/skills/mmp-issues/ready-rules.mjs": "4f2329fd36b0dd2c",
     ".claude/skills/mmp-issues/sync-board.mjs": "6b792d88134972f3",
     ".claude/skills/mmp-issues/watch-video.mjs": "64e01f6bf06a347d",
-    ".claude/skills/mmp-issues/work.mjs": "dba6dc98678cf015",
+    ".claude/skills/mmp-issues/work.mjs": "c3df9001e5d790c3",
     ".claude/skills/mmp-sprint/keep-awake.mjs": "e318a69648fb3827",
     ".claude/skills/mmp-sprint/sprint.mjs": "32fa43791596b8d0",
     ".claude/skills/mmp-sprint/verdict.mjs": "e58ca2c9b74cce86",
@@ -35,9 +35,9 @@
     ".claude/tests/sprint.test.mjs": "446b1ae9e0d3d115",
     ".claude/skills/mmp-sprint/repo.mjs": "8a1ecdb21b659366",
     ".claude/hooks/repo.mjs": "0492a049be00c3de",
-    ".claude/skills/mmp-issues/SKILL.md": "5e1faf6836ae0ea9",
-    ".claude/skills/mmp-sprint/SKILL.md": "92a50f07d8e92eae",
+    ".claude/skills/mmp-issues/SKILL.md": "d1ee6266081744ca",
+    ".claude/skills/mmp-sprint/SKILL.md": "2285bd7066e97c64",
     ".claude/skills/mmp-workflow-sync/SKILL.md": "88776365cafdeea6",
-    ".claude/skills/mmp-untangle/SKILL.md": "915ee04225a4a866"
+    ".claude/skills/mmp-untangle/SKILL.md": "d372b8c6c669cdc1"
   }
 }
