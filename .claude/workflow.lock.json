@@ -3,6 +3,7 @@
   "commit": "374999b",
   "prefix": "mmp",
   "design": false,
+  "research": true,
   "syncedAt": "2026-12-17",
   "files": {
     ".claude/skills/mmp-issues/blocked-sheet.mjs": "1940d07d829a394a",
@@ -38,6 +39,8 @@
     ".claude/skills/mmp-issues/SKILL.md": "d1ee6266081744ca",
     ".claude/skills/mmp-sprint/SKILL.md": "2285bd7066e97c64",
     ".claude/skills/mmp-workflow-sync/SKILL.md": "88776365cafdeea6",
-    ".claude/skills/mmp-untangle/SKILL.md": "d372b8c6c669cdc1"
+    ".claude/skills/mmp-untangle/SKILL.md": "d372b8c6c669cdc1",
+    ".claude/skills/mmp-research/research.mjs": "b397bee7be5bf3e3",
+    ".claude/skills/mmp-research/SKILL.md": "4d4df0a97091de63"
   }
 }
