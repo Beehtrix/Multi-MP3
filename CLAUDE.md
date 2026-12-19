@@ -330,9 +330,13 @@ until its replacement is complete. This bit us once:
 | `SOUNDCLOUD_CLIENT_ID` / `_TIMEOUT` / `_AUTH_TOKEN` | — / 90 / — | client-id override, lookup timeout, OAuth |
 | `LEVEL_VOLUME` / `LEVEL_TARGET_LUFS` / `LEVEL_WORKERS` | 1 / −14 / ≤4 | Lossless volume levelling on/off, target, parallel ffmpeg |
 
-**Format:** MP3 only for now. The owner has only seen MP3 work through
-CopyTrans → Apple Music. AAC/.m4a (SoundCloud's and YouTube's native codec, no
-transcode) is a possible future option once tested on the phone.
+**Format:** MP3 only for now, but AAC/.m4a is coming. The owner tested AAC .m4a
+(and Apple Lossless) through CopyTrans → Apple Music on 2026-12-19: plays, clean
+title, artist, album, cover, and the sort title (`sonm`) keeps playlist order
+(#16). AAC is SoundCloud's and YouTube's native codec, so keeping it skips the
+lossy MP3 re-encode and is ~35-45% smaller. The build is #218 (engine + tags),
+#219 (levelling AAC) and #220 (spotdl) under #29; MP3 stays the default until
+they land, existing MP3s are never converted.
 
 ## Windows notes
 

@@ -1,0 +1,38 @@
+/* A · Tidy. The same product, put in order with pieces it already has: the phone gets its screen
+   back from the run bar and the Library's button rows, danger is said once instead of eight times,
+   and each meta line speaks in one face. Nothing moves to another tab; no token changes. */
+
+/* The Library tab's badge counts failed tracks: a state, so the state colour, not the accent that
+   also means "Downloading" and "Download". */
+.tab .count { background: var(--bad-soft); color: var(--bad); }
+
+/* Danger said once. Eight red-outlined Reset buttons sat in every Library row; a row's Reset is now
+   a plain button that turns red when pointed at or focused. Reset all keeps its red, apart at the
+   end of the tools. */
+.lib-actions .btn-ghost-danger { color: var(--text-2); border-color: var(--line-strong); }
+.lib-actions .btn-ghost-danger:hover,
+.lib-actions .btn-ghost-danger:focus-visible { color: var(--bad); border-color: color-mix(in oklch, var(--bad) 45%, transparent); background: var(--bad-soft); }
+.lib-tools #btn-reset-all { margin-left: 8px; }
+
+/* One face per line: the meta lines mixed JetBrains Mono at 11.3px with the system face; numbers
+   now use the text face's tabular figures, at the line's own size (12.5px). Mono stays for the
+   counters that tick (progress, Live) and the logs. */
+.lib-meta .num, .pl-sub .num, .report-track .num, .facts .num { font-family: var(--font-text); font-size: 1em; font-variant-numeric: tabular-nums; }
+.lib-meta { gap: 2px 10px; font-size: 0.84rem; }
+
+/* Live: a provider's state pill and its rate-limit notice read as one line. */
+.lane-rate.cooling { font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  /* Links rows: the status chip rides beside the link instead of a third line (103px -> 76px). */
+  .link-row { grid-template-columns: auto 18px minmax(0, 1fr) auto; row-gap: 2px; padding: 8px 0; }
+  .link-row .sync { grid-column: 3; grid-row: 2; justify-self: start; margin-top: -2px; }
+
+  /* Library rows: the bar tucks under the name beside the cover, the buttons share one line
+     under it (151-186px -> about 128px). */
+  .lib-row { grid-template-columns: 40px minmax(0, 1fr); row-gap: 6px; column-gap: 12px; padding: 10px 0; }
+  .lib-row .cover { width: 40px; height: 40px; grid-row: span 2; }
+  .lib-row .progress { grid-column: 2; }
+  .lib-row .lib-actions { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lib-actions .btn { flex: none; }
+}

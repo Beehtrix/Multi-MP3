@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYM ROTATION — Multi-MP3</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fdae6' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../kit/app.css"><link rel="stylesheet" href="../kit/shared.css" id="shared-css" disabled=""><link rel="stylesheet" id="dir-css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3"></path></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"></path></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8zM5 19V5"></path></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8zM19 5v14"></path></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h2a4 4 0 0 0 3.3-1.7l5.4-8.6A4 4 0 0 1 16 6h6M2 6h2a4 4 0 0 1 3.6 2.2M22 18h-6a4 4 0 0 1-3.3-1.8l-.4-.4"></path></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"></path></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/#library" style="text-decoration:none" data-go="07-library"><svg class="icon" aria-hidden="true"><use href="#i-wave"></use></svg>multi-mp3</a>
+  </div>
+</header>
+
+<main id="main" style="padding-bottom:120px">
+  <div class="pl-page-head">
+    
+    <img class="cover" src="../kit/covers/gym-rotation.png" alt="">
+    
+    <div>
+      <a class="back" href="/#library" data-go="07-library"><svg class="icon" aria-hidden="true"><use href="#i-back"></use></svg>Library</a>
+      <h1>GYM ROTATION</h1>
+      <p class="meta"><span class="num">82</span> tracks · <span class="num">476.3</span> MB</p>
+      
+      <div class="actions">
+        <button class="btn btn-primary" type="button" id="play-all"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>Play all</button>
+        <button class="btn" type="button" id="shuffle-all"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"></use></svg>Shuffle</button>
+      </div>
+      
+    </div>
+  </div>
+
+  
+  <ol id="songs" style="list-style:none;margin:0;padding:0">
+    
+    <li class="song" data-index="0" data-src="/api/files/GYM%20ROTATION/%280001%29%20Quiet%20Window.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0001) Quiet Window"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">1</span>
+      <span class="song-title">(0001) Quiet Window</span>
+      <span class="song-size num">7.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="1" data-src="/api/files/GYM%20ROTATION/%280002%29%20Glass%20Shadows%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0002) Glass Shadows (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">2</span>
+      <span class="song-title">(0002) Glass Shadows (Acoustic)</span>
+      <span class="song-size num">4.9 MB</span>
+    </li>
+    
+    <li class="song playing" data-index="2" data-src="/api/files/GYM%20ROTATION/%280003%29%20Golden%20Hearts.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0003) Golden Hearts"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">3</span>
+      <span class="song-title">(0003) Golden Hearts</span>
+      <span class="song-size num">8.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="3" data-src="/api/files/GYM%20ROTATION/%280004%29%20Summer%20Parade.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0004) Summer Parade"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">4</span>
+      <span class="song-title">(0004) Summer Parade</span>
+      <span class="song-size num">4.2 MB</span>
+    </li>
+    
+    <li class="song" data-index="4" data-src="/api/files/GYM%20ROTATION/%280005%29%20Midnight%20Static%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0005) Midnight Static (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">5</span>
+      <span class="song-title">(0005) Midnight Static (Acoustic)</span>
+      <span class="song-size num">5.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="5" data-src="/api/files/GYM%20ROTATION/%280007%29%20Midnight%20Shadows%20%28Extended%20Mix%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0007) Midnight Shadows (Extended Mix)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">6</span>
+      <span class="song-title">(0007) Midnight Shadows (Extended Mix)</span>
+      <span class="song-size num">7.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="6" data-src="/api/files/GYM%20ROTATION/%280008%29%20Electric%20Shadows%20%28feat.%20Juniper%20Kay%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0008) Electric Shadows (feat. Juniper Kay)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">7</span>
+      <span class="song-title">(0008) Electric Shadows (feat. Juniper Kay)</span>
+      <span class="song-size num">3.9 MB</span>
+    </li>
+    
+    <li class="song" data-index="7" data-src="/api/files/GYM%20ROTATION/%280009%29%20Lucky%20Garden%20-%20Remastered.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0009) Lucky Garden - Remastered"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">8</span>
+      <span class="song-title">(0009) Lucky Garden - Remastered</span>
+      <span class="song-size num">3.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="8" data-src="/api/files/GYM%20ROTATION/%280010%29%20Velvet%20Window.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0010) Velvet Window"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">9</span>
+      <span class="song-title">(0010) Velvet Window</span>
+      <span class="song-size num">2.7 MB</span>
+    </li>
+    
+    <li class="song" data-index="9" data-src="/api/files/GYM%20ROTATION/%280011%29%20Midnight%20Signals%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0011) Midnight Signals (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">10</span>
+      <span class="song-title">(0011) Midnight Signals (Slowed + Reverb)</span>
+      <span class="song-size num">2.7 MB</span>
+    </li>
+    
+    <li class="song" data-index="10" data-src="/api/files/GYM%20ROTATION/%280012%29%20Silver%20Echoes%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0012) Silver Echoes (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">11</span>
+      <span class="song-title">(0012) Silver Echoes (Slowed + Reverb)</span>
+      <span class="song-size num">3.4 MB</span>
+    </li>
+    
+    <li class="song" data-index="11" data-src="/api/files/GYM%20ROTATION/%280013%29%20Electric%20Highway%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0013) Electric Highway (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">12</span>
+      <span class="song-title">(0013) Electric Highway (Live)</span>
+      <span class="song-size num">3.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="12" data-src="/api/files/GYM%20ROTATION/%280014%29%20Paper%20Hearts.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0014) Paper Hearts"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">13</span>
+      <span class="song-title">(0014) Paper Hearts</span>
+      <span class="song-size num">7.5 MB</span>
+    </li>
+    
+    <li class="song" data-index="13" data-src="/api/files/GYM%20ROTATION/%280016%29%20Static%20Weather.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0016) Static Weather"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">14</span>
+      <span class="song-title">(0016) Static Weather</span>
+      <span class="song-size num">5.2 MB</span>
+    </li>
+    
+    <li class="song" data-index="14" data-src="/api/files/GYM%20ROTATION/%280018%29%20Electric%20Window%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0018) Electric Window (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">15</span>
+      <span class="song-title">(0018) Electric Window (Acoustic)</span>
+      <span class="song-size num">8.1 MB</span>
+    </li>
+    
+    <li class="song" data-index="15" data-src="/api/files/GYM%20ROTATION/%280020%29%20Lucky%20Signals.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0020) Lucky Signals"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">16</span>
+      <span class="song-title">(0020) Lucky Signals</span>
+      <span class="song-size num">2.7 MB</span>
+    </li>
+    
+    <li class="song" data-index="16" data-src="/api/files/GYM%20ROTATION/%280021%29%20Burning%20Echoes.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0021) Burning Echoes"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">17</span>
+      <span class="song-title">(0021) Burning Echoes</span>
+      <span class="song-size num">2.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="17" data-src="/api/files/GYM%20ROTATION/%280022%29%20Paper%20Highway%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0022) Paper Highway (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">18</span>
+      <span class="song-title">(0022) Paper Highway (Slowed + Reverb)</span>
+      <span class="song-size num">3.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="18" data-src="/api/files/GYM%20ROTATION/%280023%29%20Golden%20Parade%20%28feat.%20Juniper%20Kay%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0023) Golden Parade (feat. Juniper Kay)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">19</span>
+      <span class="song-title">(0023) Golden Parade (feat. Juniper Kay)</span>
+      <span class="song-size num">8.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="19" data-src="/api/files/GYM%20ROTATION/%280024%29%20Hollow%20Motel%20-%20Remastered.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0024) Hollow Motel - Remastered"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">20</span>
+      <span class="song-title">(0024) Hollow Motel - Remastered</span>
+      <span class="song-size num">7.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="20" data-src="/api/files/GYM%20ROTATION/%280025%29%20Hollow%20Rain%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0025) Hollow Rain (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">21</span>
+      <span class="song-title">(0025) Hollow Rain (Live)</span>
+      <span class="song-size num">7.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="21" data-src="/api/files/GYM%20ROTATION/%280026%29%20Silver%20Shadows%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0026) Silver Shadows (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">22</span>
+      <span class="song-title">(0026) Silver Shadows (Live)</span>
+      <span class="song-size num">2.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="22" data-src="/api/files/GYM%20ROTATION/%280027%29%20Slow%20Garden.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0027) Slow Garden"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">23</span>
+      <span class="song-title">(0027) Slow Garden</span>
+      <span class="song-size num">8.1 MB</span>
+    </li>
+    
+    <li class="song" data-index="23" data-src="/api/files/GYM%20ROTATION/%280028%29%20Static%20Daydream%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0028) Static Daydream (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">24</span>
+      <span class="song-title">(0028) Static Daydream (Slowed + Reverb)</span>
+      <span class="song-size num">3.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="24" data-src="/api/files/GYM%20ROTATION/%280029%29%20Paper%20Static%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0029) Paper Static (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">25</span>
+      <span class="song-title">(0029) Paper Static (Live)</span>
+      <span class="song-size num">8.4 MB</span>
+    </li>
+    
+    <li class="song" data-index="25" data-src="/api/files/GYM%20ROTATION/%280030%29%20Distant%20Garden.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0030) Distant Garden"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">26</span>
+      <span class="song-title">(0030) Distant Garden</span>
+      <span class="song-size num">2.9 MB</span>
+    </li>
+    
+    <li class="song" data-index="26" data-src="/api/files/GYM%20ROTATION/%280031%29%20Velvet%20Rain.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0031) Velvet Rain"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">27</span>
+      <span class="song-title">(0031) Velvet Rain</span>
+      <span class="song-size num">3.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="27" data-src="/api/files/GYM%20ROTATION/%280032%29%20Slow%20Shadows.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0032) Slow Shadows"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">28</span>
+      <span class="song-title">(0032) Slow Shadows</span>
+      <span class="song-size num">9.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="28" data-src="/api/files/GYM%20ROTATION/%280033%29%20Golden%20Avenue.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0033) Golden Avenue"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">29</span>
+      <span class="song-title">(0033) Golden Avenue</span>
+      <span class="song-size num">7.2 MB</span>
+    </li>
+    
+    <li class="song" data-index="29" data-src="/api/files/GYM%20ROTATION/%280034%29%20Midnight%20Signals%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0034) Midnight Signals (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">30</span>
+      <span class="song-title">(0034) Midnight Signals (Acoustic)</span>
+      <span class="song-size num">8.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="30" data-src="/api/files/GYM%20ROTATION/%280035%29%20Slow%20Highway.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0035) Slow Highway"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">31</span>
+      <span class="song-title">(0035) Slow Highway</span>
+      <span class="song-size num">5.4 MB</span>
+    </li>
+    
+    <li class="song" data-index="31" data-src="/api/files/GYM%20ROTATION/%280036%29%20Summer%20Tides.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0036) Summer Tides"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">32</span>
+      <span class="song-title">(0036) Summer Tides</span>
+      <span class="song-size num">4.1 MB</span>
+    </li>
+    
+    <li class="song" data-index="32" data-src="/api/files/GYM%20ROTATION/%280037%29%20Static%20Avenue.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0037) Static Avenue"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">33</span>
+      <span class="song-title">(0037) Static Avenue</span>
+      <span class="song-size num">9.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="33" data-src="/api/files/GYM%20ROTATION/%280038%29%20Midnight%20Hearts%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0038) Midnight Hearts (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">34</span>
+      <span class="song-title">(0038) Midnight Hearts (Acoustic)</span>
+      <span class="song-size num">9.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="34" data-src="/api/files/GYM%20ROTATION/%280039%29%20Summer%20Satellites%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0039) Summer Satellites (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">35</span>
+      <span class="song-title">(0039) Summer Satellites (Slowed + Reverb)</span>
+      <span class="song-size num">6.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="35" data-src="/api/files/GYM%20ROTATION/%280040%29%20Midnight%20Avenue%20%28feat.%20Juniper%20Kay%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0040) Midnight Avenue (feat. Juniper Kay)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">36</span>
+      <span class="song-title">(0040) Midnight Avenue (feat. Juniper Kay)</span>
+      <span class="song-size num">7.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="36" data-src="/api/files/GYM%20ROTATION/%280042%29%20Burning%20Motel%20%28Extended%20Mix%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0042) Burning Motel (Extended Mix)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">37</span>
+      <span class="song-title">(0042) Burning Motel (Extended Mix)</span>
+      <span class="song-size num">8.5 MB</span>
+    </li>
+    
+    <li class="song" data-index="37" data-src="/api/files/GYM%20ROTATION/%280043%29%20Quiet%20Static%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0043) Quiet Static (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">38</span>
+      <span class="song-title">(0043) Quiet Static (Live)</span>
+      <span class="song-size num">8.2 MB</span>
+    </li>
+    
+    <li class="song" data-index="38" data-src="/api/files/GYM%20ROTATION/%280045%29%20Summer%20Parade%20-%20Remastered.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0045) Summer Parade - Remastered"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">39</span>
+      <span class="song-title">(0045) Summer Parade - Remastered</span>
+      <span class="song-size num">3.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="39" data-src="/api/files/GYM%20ROTATION/%280047%29%20Neon%20Parade.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0047) Neon Parade"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">40</span>
+      <span class="song-title">(0047) Neon Parade</span>
+      <span class="song-size num">4.1 MB</span>
+    </li>
+    
+    <li class="song" data-index="40" data-src="/api/files/GYM%20ROTATION/%280048%29%20Paper%20Static%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0048) Paper Static (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">41</span>
+      <span class="song-title">(0048) Paper Static (Slowed + Reverb)</span>
+      <span class="song-size num">4.1 MB</span>
+    </li>
+    
+    <li class="song" data-index="41" data-src="/api/files/GYM%20ROTATION/%280049%29%20Quiet%20Motel.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0049) Quiet Motel"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">42</span>
+      <span class="song-title">(0049) Quiet Motel</span>
+      <span class="song-size num">3.4 MB</span>
+    </li>
+    
+    <li class="song" data-index="42" data-src="/api/files/GYM%20ROTATION/%280050%29%20Static%20Static.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0050) Static Static"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">43</span>
+      <span class="song-title">(0050) Static Static</span>
+      <span class="song-size num">2.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="43" data-src="/api/files/GYM%20ROTATION/%280051%29%20Summer%20Satellites.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0051) Summer Satellites"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">44</span>
+      <span class="song-title">(0051) Summer Satellites</span>
+      <span class="song-size num">2.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="44" data-src="/api/files/GYM%20ROTATION/%280052%29%20Quiet%20Satellites.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0052) Quiet Satellites"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">45</span>
+      <span class="song-title">(0052) Quiet Satellites</span>
+      <span class="song-size num">9.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="45" data-src="/api/files/GYM%20ROTATION/%280053%29%20Wild%20Tides%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0053) Wild Tides (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">46</span>
+      <span class="song-title">(0053) Wild Tides (Live)</span>
+      <span class="song-size num">9.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="46" data-src="/api/files/GYM%20ROTATION/%280054%29%20Wild%20Echoes.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0054) Wild Echoes"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">47</span>
+      <span class="song-title">(0054) Wild Echoes</span>
+      <span class="song-size num">8.5 MB</span>
+    </li>
+    
+    <li class="song" data-index="47" data-src="/api/files/GYM%20ROTATION/%280055%29%20Glass%20Signals%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0055) Glass Signals (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">48</span>
+      <span class="song-title">(0055) Glass Signals (Slowed + Reverb)</span>
+      <span class="song-size num">7.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="48" data-src="/api/files/GYM%20ROTATION/%280056%29%20Hollow%20Static%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0056) Hollow Static (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">49</span>
+      <span class="song-title">(0056) Hollow Static (Slowed + Reverb)</span>
+      <span class="song-size num">3.2 MB</span>
+    </li>
+    
+    <li class="song" data-index="49" data-src="/api/files/GYM%20ROTATION/%280057%29%20Quiet%20Tides.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0057) Quiet Tides"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">50</span>
+      <span class="song-title">(0057) Quiet Tides</span>
+      <span class="song-size num">9.1 MB</span>
+    </li>
+    
+    <li class="song" data-index="50" data-src="/api/files/GYM%20ROTATION/%280058%29%20Quiet%20Static%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0058) Quiet Static (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">51</span>
+      <span class="song-title">(0058) Quiet Static (Acoustic)</span>
+      <span class="song-size num">8.5 MB</span>
+    </li>
+    
+    <li class="song" data-index="51" data-src="/api/files/GYM%20ROTATION/%280059%29%20Hollow%20Tides.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0059) Hollow Tides"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">52</span>
+      <span class="song-title">(0059) Hollow Tides</span>
+      <span class="song-size num">7.5 MB</span>
+    </li>
+    
+    <li class="song" data-index="52" data-src="/api/files/GYM%20ROTATION/%280060%29%20Velvet%20Echoes.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0060) Velvet Echoes"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">53</span>
+      <span class="song-title">(0060) Velvet Echoes</span>
+      <span class="song-size num">7.5 MB</span>
+    </li>
+    
+    <li class="song" data-index="53" data-src="/api/files/GYM%20ROTATION/%280061%29%20Slow%20Daydream%20-%20Remastered.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0061) Slow Daydream - Remastered"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">54</span>
+      <span class="song-title">(0061) Slow Daydream - Remastered</span>
+      <span class="song-size num">4.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="54" data-src="/api/files/GYM%20ROTATION/%280062%29%20Hollow%20Parade%20-%20Remastered.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0062) Hollow Parade - Remastered"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">55</span>
+      <span class="song-title">(0062) Hollow Parade - Remastered</span>
+      <span class="song-size num">6.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="55" data-src="/api/files/GYM%20ROTATION/%280063%29%20Slow%20Window.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0063) Slow Window"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">56</span>
+      <span class="song-title">(0063) Slow Window</span>
+      <span class="song-size num">3.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="56" data-src="/api/files/GYM%20ROTATION/%280064%29%20Wild%20Window.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0064) Wild Window"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">57</span>
+      <span class="song-title">(0064) Wild Window</span>
+      <span class="song-size num">3.5 MB</span>
+    </li>
+    
+    <li class="song" data-index="57" data-src="/api/files/GYM%20ROTATION/%280066%29%20Paper%20Motel%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0066) Paper Motel (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">58</span>
+      <span class="song-title">(0066) Paper Motel (Acoustic)</span>
+      <span class="song-size num">8.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="58" data-src="/api/files/GYM%20ROTATION/%280067%29%20Paper%20Window%20%28Extended%20Mix%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0067) Paper Window (Extended Mix)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">59</span>
+      <span class="song-title">(0067) Paper Window (Extended Mix)</span>
+      <span class="song-size num">8.5 MB</span>
+    </li>
+    
+    <li class="song" data-index="59" data-src="/api/files/GYM%20ROTATION/%280068%29%20Velvet%20Avenue.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0068) Velvet Avenue"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">60</span>
+      <span class="song-title">(0068) Velvet Avenue</span>
+      <span class="song-size num">7.7 MB</span>
+    </li>
+    
+    <li class="song" data-index="60" data-src="/api/files/GYM%20ROTATION/%280069%29%20Electric%20Signals.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0069) Electric Signals"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">61</span>
+      <span class="song-title">(0069) Electric Signals</span>
+      <span class="song-size num">4.1 MB</span>
+    </li>
+    
+    <li class="song" data-index="61" data-src="/api/files/GYM%20ROTATION/%280070%29%20Static%20Hearts.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0070) Static Hearts"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">62</span>
+      <span class="song-title">(0070) Static Hearts</span>
+      <span class="song-size num">4.8 MB</span>
+    </li>
+    
+    <li class="song" data-index="62" data-src="/api/files/GYM%20ROTATION/%280071%29%20Golden%20Tides.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0071) Golden Tides"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">63</span>
+      <span class="song-title">(0071) Golden Tides</span>
+      <span class="song-size num">5.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="63" data-src="/api/files/GYM%20ROTATION/%280072%29%20Quiet%20Garden.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0072) Quiet Garden"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">64</span>
+      <span class="song-title">(0072) Quiet Garden</span>
+      <span class="song-size num">5.2 MB</span>
+    </li>
+    
+    <li class="song" data-index="64" data-src="/api/files/GYM%20ROTATION/%280073%29%20Silver%20Satellites%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0073) Silver Satellites (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">65</span>
+      <span class="song-title">(0073) Silver Satellites (Acoustic)</span>
+      <span class="song-size num">5.9 MB</span>
+    </li>
+    
+    <li class="song" data-index="65" data-src="/api/files/GYM%20ROTATION/%280074%29%20Slow%20Motel%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0074) Slow Motel (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">66</span>
+      <span class="song-title">(0074) Slow Motel (Live)</span>
+      <span class="song-size num">4.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="66" data-src="/api/files/GYM%20ROTATION/%280075%29%20Midnight%20Highway%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0075) Midnight Highway (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">67</span>
+      <span class="song-title">(0075) Midnight Highway (Slowed + Reverb)</span>
+      <span class="song-size num">2.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="67" data-src="/api/files/GYM%20ROTATION/%280076%29%20Electric%20Shadows.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0076) Electric Shadows"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">68</span>
+      <span class="song-title">(0076) Electric Shadows</span>
+      <span class="song-size num">5.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="68" data-src="/api/files/GYM%20ROTATION/%280078%29%20Glass%20Satellites%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0078) Glass Satellites (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">69</span>
+      <span class="song-title">(0078) Glass Satellites (Live)</span>
+      <span class="song-size num">4.7 MB</span>
+    </li>
+    
+    <li class="song" data-index="69" data-src="/api/files/GYM%20ROTATION/%280079%29%20Distant%20Avenue%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0079) Distant Avenue (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">70</span>
+      <span class="song-title">(0079) Distant Avenue (Acoustic)</span>
+      <span class="song-size num">2.9 MB</span>
+    </li>
+    
+    <li class="song" data-index="70" data-src="/api/files/GYM%20ROTATION/%280080%29%20Distant%20Rain%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0080) Distant Rain (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">71</span>
+      <span class="song-title">(0080) Distant Rain (Live)</span>
+      <span class="song-size num">8.2 MB</span>
+    </li>
+    
+    <li class="song" data-index="71" data-src="/api/files/GYM%20ROTATION/%280081%29%20Glass%20Shadows%20%28Live%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0081) Glass Shadows (Live)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">72</span>
+      <span class="song-title">(0081) Glass Shadows (Live)</span>
+      <span class="song-size num">8.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="72" data-src="/api/files/GYM%20ROTATION/%280082%29%20Static%20Shadows%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0082) Static Shadows (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">73</span>
+      <span class="song-title">(0082) Static Shadows (Acoustic)</span>
+      <span class="song-size num">5.4 MB</span>
+    </li>
+    
+    <li class="song" data-index="73" data-src="/api/files/GYM%20ROTATION/%280083%29%20Hollow%20Satellites%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0083) Hollow Satellites (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">74</span>
+      <span class="song-title">(0083) Hollow Satellites (Slowed + Reverb)</span>
+      <span class="song-size num">5.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="74" data-src="/api/files/GYM%20ROTATION/%280085%29%20Electric%20Hearts.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0085) Electric Hearts"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">75</span>
+      <span class="song-title">(0085) Electric Hearts</span>
+      <span class="song-size num">9.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="75" data-src="/api/files/GYM%20ROTATION/%280089%29%20Summer%20Daydream.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0089) Summer Daydream"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">76</span>
+      <span class="song-title">(0089) Summer Daydream</span>
+      <span class="song-size num">2.7 MB</span>
+    </li>
+    
+    <li class="song" data-index="76" data-src="/api/files/GYM%20ROTATION/%280090%29%20Burning%20Garden%20-%20Remastered.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0090) Burning Garden - Remastered"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">77</span>
+      <span class="song-title">(0090) Burning Garden - Remastered</span>
+      <span class="song-size num">6.0 MB</span>
+    </li>
+    
+    <li class="song" data-index="77" data-src="/api/files/GYM%20ROTATION/%280091%29%20Static%20Tides%20%28Acoustic%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0091) Static Tides (Acoustic)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">78</span>
+      <span class="song-title">(0091) Static Tides (Acoustic)</span>
+      <span class="song-size num">6.6 MB</span>
+    </li>
+    
+    <li class="song" data-index="78" data-src="/api/files/GYM%20ROTATION/%280092%29%20Quiet%20Motel.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0092) Quiet Motel"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">79</span>
+      <span class="song-title">(0092) Quiet Motel</span>
+      <span class="song-size num">8.7 MB</span>
+    </li>
+    
+    <li class="song" data-index="79" data-src="/api/files/GYM%20ROTATION/%280093%29%20Static%20Window.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0093) Static Window"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">80</span>
+      <span class="song-title">(0093) Static Window</span>
+      <span class="song-size num">3.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="80" data-src="/api/files/GYM%20ROTATION/%280094%29%20Static%20Highway%20-%20Remastered.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0094) Static Highway - Remastered"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">81</span>
+      <span class="song-title">(0094) Static Highway - Remastered</span>
+      <span class="song-size num">5.3 MB</span>
+    </li>
+    
+    <li class="song" data-index="81" data-src="/api/files/GYM%20ROTATION/%280095%29%20Velvet%20Shadows%20%28Slowed%20%2B%20Reverb%29.mp3/download">
+      <button class="icon-btn" type="button" aria-label="Play (0095) Velvet Shadows (Slowed + Reverb)"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+      <span class="song-num num">82</span>
+      <span class="song-title">(0095) Velvet Shadows (Slowed + Reverb)</span>
+      <span class="song-size num">6.2 MB</span>
+    </li>
+    
+  </ol>
+  
+</main>
+
+
+<div class="player" id="player">
+  <div class="player-inner">
+    <button class="icon-btn" type="button" id="prev" aria-label="Previous track"><svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg></button>
+    <button class="icon-btn" type="button" id="next" aria-label="Next track"><svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg></button>
+    <button class="icon-btn" type="button" id="shuffle" aria-label="Shuffle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"></use></svg></button>
+    <span class="player-title" id="now-playing" aria-live="polite">(0003) Golden Hearts</span>
+    <audio id="audio" controls="" preload="none"></audio>
+  </div>
+</div>
+
+
+
+
+<script src="../kit/snap.js"></script></body></html>
