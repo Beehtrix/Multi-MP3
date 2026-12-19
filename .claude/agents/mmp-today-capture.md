@@ -34,13 +34,48 @@ If something is missing, choose the obvious default and say what you chose.
 
 ## The server
 
-(Fill in: how to start a throwaway or spare server for this product, the port range, the health
-check. Never the owner's.)
+**The repo is public: every picture comes from the made-up demo library, never the owner's.**
+Never `downloads/`, never `links.txt`, never port 8080 (the owner's server), never a real
+download, never the Download, Retry, Resume or Reset buttons' confirmation.
+
+```powershell
+.venv\Scripts\python -X utf8 .claude/skills/mmp-visual-redesign/demo/seed_demo.py   # → %TEMP%\mmp-demo
+$env:OUTPUT_DIR = "$env:TEMP\mmp-demo\downloads"; $env:LINKS_FILE = "$env:TEMP\mmp-demo\links.txt"
+.venv\Scripts\uvicorn web_app:app --host 127.0.0.1 --port 8082
+```
+
+Run the server in the background (PowerShell, `run_in_background`) and stop it by its task id
+when you are done; if the caller says a server is already up on 8082, use it and leave it running.
+**Port 8082** for a redesign round (8081 is the research run's, 8080 the owner's; if 8082 is taken
+and not by your caller, use 8083). Health check: `curl -s http://127.0.0.1:8082/api/library`
+answers with the nine demo playlists ("Bedroom Producers" … "Sunday Morning Coffee"). The seed
+rebuilds `%TEMP%\mmp-demo` each time; re-seed only if the caller did not.
 
 ## Reaching a state
 
-(Fill in: demo sign-ins, the calls that open each page and dialog, how a replay or forced state
-is reached, which storage keys set the theme and language before first paint.) **Time off the
+No sign-in (BasicAuth is off on the demo server), no storage keys: the theme is the system
+setting only, so emulate it before the first navigation with `page.emulateMedia({ colorScheme:
+'dark' | 'light' })`. English only. **Open every state on a fresh page** (`about:blank`, then the
+URL): the tabs are hash routes, and `/#live` → `/#library` does not reload, so the faked run leaks.
+
+| State | How |
+|---|---|
+| Links | `/#links`, wait until `#link-list` has children and no `.empty` |
+| Links, text editor | then click `#raw-editor summary` |
+| Live mid-run | route `**/api/status` to `{running: true, current_job_id: 'demo-live', current_status: 'running', queue: [], spotdl: true, deno: true, providers: ['spotify','youtube','soundcloud'], speeds: ['careful','balanced','fast'], default_speed: 'balanced', output_dir: 'downloads', notify_configured: false}` and `**/api/jobs/demo-live/events` to an empty 204; open `/#live`; wait for `typeof handleLiveEvent === 'function' && attachedJobId === 'demo-live'`; `addScriptTag({ path: '.claude/skills/mmp-visual-redesign/demo/live.js' })`; call `mmpDemoLive()`. Unroute both afterwards. |
+| Live, a playlist open | click GYM ROTATION's `button[aria-expanded="false"]` inside `#provider-accordion` |
+| Live, run log | click `.run-log summary` |
+| Library | `/#library`, wait for `#file-list` |
+| Library, failed report | click `#btn-report`; `#failed-report` loses `hidden` |
+| Library, searched | type `mix` into `#lib-search` (rows have no expander; tracks are on the playlist page) |
+| Reset all dialog | click `#btn-reset-all`, wait for `dialog[open]`. **Never press OK (Reset)**: close it with `document.querySelector('dialog[open]').close()` |
+| History | `/#history`, wait for `#history-list` |
+| System | `/#system`, wait for `#sys-facts` |
+| Playlist page | `/playlist/GYM%20ROTATION` and the long name `/playlist/Songs%20I%20Found%20At%203am%20While%20Pretending%20To%20Study%20For%20Finals%20(Extended%20Edition)`, wait for `main` |
+
+The whole set at every size and theme: `OUT=<shots> RUNS=<scripts> node
+.claude/skills/mmp-visual-redesign/scripts/capture-gen.mjs`, then `sh capture-run.sh <scripts>
+desktop` and `… mobile` (they can run at once). **Time off the
 page, not the clock**: wait for the state's selector, then `document.fonts.ready`, then shoot.
 A fixed sleep catches the wrong instant. The layout sweep's config lists how every state is
 reached: reuse those calls.

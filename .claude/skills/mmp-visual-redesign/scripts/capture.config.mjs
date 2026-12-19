@@ -1,24 +1,28 @@
 // What capture-gen.mjs needs to know about THIS repo. A sync never touches this file.
+import { fileURLToPath } from 'node:url';
 
-export const BASE = 'http://127.0.0.1:4176';   // a throwaway server: never production, never the owner's port
+// A throwaway server on the demo library (../demo/seed_demo.py): never 8080 (the owner's) and
+// never the real downloads/ or links.txt. The research run uses 8081; a redesign round uses this.
+export const BASE = process.env.BASE || 'http://127.0.0.1:8082';
 
 // The review sizes per device class. `mobile` opens as a real phone (touch, mobile viewport).
+// CLAUDE.md's own check is 1280 and 390; the rest bracket them.
 export const SIZES = {
-  desktop: [[1440, 900], [1200, 675], [1024, 576]],
-  mobile: [[768, 1024], [425, 812], [390, 844], [375, 667], [320, 568]],
+  desktop: [[1280, 800], [1440, 900], [1024, 640]],
+  mobile: [[390, 844], [375, 667], [320, 568], [768, 1024]],
 };
 
-export const ROLES = ['visitor'];              // who is looking; capture.steps.js signs each one in
-export const THEMES = { light: 'light' };      // theme -> its folder; add dark: 'dark' when there is one
+export const ROLES = ['visitor'];              // no sign-in (BasicAuth is off on the throwaway server)
+// The app follows prefers-color-scheme; capture.steps.js emulates it per run from CFG.theme.
+export const THEMES = { dark: 'dark', light: 'light' };
 
-// Runs made only with EXTRA=1, at fewer sizes: a right-to-left or a long-worded language.
-//   [{ locale: 'ar', theme: 'light', dir: 'arabic', sizes: { desktop: [[1440, 900]], mobile: [[390, 844]] } }]
+// English only: the app has no other languages.
 export const EXTRA = [];
 
-/** The localStorage keys that set the theme and language before the first paint. */
-export const storage = run => ({
-  // theme: run.theme,
-  // ...(run.locale ? { locale: run.locale } : {}),
-});
+/** Nothing is set through localStorage: the theme is the media query, and there is no language. */
+export const storage = () => ({});
 
-export const VARS = {};                        // anything else capture.steps.js needs, as CFG.vars
+// The Live tab mid-run, without a run: capture.steps.js injects this file (see its header).
+export const VARS = {
+  liveDemo: fileURLToPath(new URL('../demo/live.js', import.meta.url)).replace(/\\/g, '/'),
+};

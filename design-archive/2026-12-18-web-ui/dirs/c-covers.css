@@ -1,0 +1,60 @@
+/* C · Covers. The library as a shelf: playlists are their cover art first, in a grid of tiles, and
+   the playlist page opens on a large cover. Its signature is the run dock, a raised bar floating
+   over the Links list instead of a full-width strip. Same tokens; depth from surface lightness
+   (no borders inside tiles, no glow). Data rows (Live, History, reports) stay rows. */
+
+/* Library: a grid of tiles. */
+#file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 18px; }
+#file-list > :not(.lib-row) { grid-column: 1 / -1; }
+.lib-row {
+  grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 8px;
+  padding: 10px 10px 12px; border: 0; border-radius: var(--r-lg); background: var(--surface);
+  align-content: start;
+}
+.lib-row .cover { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--r); }
+.lib-row .cover .icon { width: 36px; height: 36px; }
+.lib-row .progress { grid-column: 1; }
+.lib-row .progress .num { min-width: 0; }
+.lib-row .lib-actions { justify-content: flex-start; gap: 6px; }
+.lib-row .lib-actions .btn { min-height: 30px; padding: 0 10px; font-size: 0.82rem; }
+.lib-row .lib-actions .btn-ghost-danger { margin-left: auto; }
+.lib-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 1.02rem; }
+.lib-meta { font-size: 0.84rem; }
+.lib-meta .num { font-size: 0.9em; }   /* 0.86em of 0.8rem was 10.7px, under the 11px floor */
+
+/* Links: a tile-like row per playlist, the provider logo larger. */
+.link-row .brand-svg { width: 22px; height: 22px; }
+
+/* The run dock. */
+.run-bar {
+  bottom: 16px; margin: 24px auto 0; max-width: 760px; border: 0; border-radius: var(--r-lg);
+  background: var(--raised); box-shadow: var(--shadow); padding: 12px 14px;
+}
+
+/* Live: each provider sits on its own surface. */
+.lane { background: var(--surface); border-radius: var(--r-lg); padding: 14px 16px 6px; }
+.lane + .lane { margin-top: 18px; }
+.lane-head { border-bottom: 0; padding-bottom: 4px; }
+.pl-row:last-child { border-bottom: 0; }
+.track-head { background: var(--surface); }
+
+/* The playlist page opens on its cover. */
+.pl-page-head { align-items: flex-end; gap: 28px; }
+.pl-page-head .cover { width: 220px; height: 220px; border-radius: var(--r-lg); box-shadow: var(--shadow); }
+.pl-page-head h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+
+@media (max-width: 760px) {
+  /* Two tiles across left each tile 170px and stacked its buttons (2,626px for nine playlists):
+     on a phone a tile is a shelf row instead, the cover 88px beside its words. */
+  #file-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lib-row { grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; row-gap: 8px; padding: 8px; }
+  .lib-row .cover { width: 88px; grid-row: span 2; }
+  .lib-row .progress { grid-column: 2; align-self: end; }
+  .lib-row .lib-actions { grid-column: 1 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lib-row .lib-actions .btn { min-height: 44px; flex: none; }
+  .lib-row .lib-actions .btn-ghost-danger { margin-left: auto; }
+  .lib-meta { gap: 2px 8px; }
+  .run-bar { bottom: 8px; margin: 16px 0 0; padding: 8px 10px; }
+  .lane { padding: 10px 10px 4px; margin-inline: calc(-1 * var(--gutter) / 2); }
+  .pl-page-head .cover { width: 100%; height: auto; aspect-ratio: 1; max-width: 320px; }
+}

@@ -11,7 +11,7 @@ description: "Run one read-only untangle pass on an area of Multi-MP3's code: re
 
 **Decision logs:** `docs/decision-logs/<area>.md`. None is written yet; the first pass makes the folder.
 
-**The parent issue:** none yet. The first pass makes it, an epic with one sub-issue per area.
+**The parent issue:** #221 (made 2026-12-19), with one pass per area: #222 Spotify path, #223 engine core, #224 file handling, #225 web server, #226 web UI.
 
 **When fixes happen:** when the area is next changed for another reason. A bug that can lose,
 mislabel or re-download files is fixed on its own.

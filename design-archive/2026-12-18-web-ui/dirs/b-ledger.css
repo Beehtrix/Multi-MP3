@@ -1,0 +1,77 @@
+/* B · Ledger. The app as a well-kept ledger: flat hairline rows, square corners, every state a
+   coloured word behind a dot instead of a filled pill, numbers in one mono column. Its signature is
+   a status line along the foot of every tab, the way an editor shows what it is doing. Same
+   tokens and accent; the pills and the soft fills go, and with them the 4.21:1 pairs. */
+
+:root { --r-lg: 4px; --r: 3px; --r-sm: 3px; }
+body { font-size: 14px; }
+h1 { font-size: 1.35rem; letter-spacing: -0.01em; }
+main { padding-top: 24px; padding-bottom: 72px; }
+.panel-head { margin-bottom: 14px; align-items: baseline; }
+
+/* States: a dot and a word. */
+.sync, .status-chip, .lane-state, .run-status {
+  background: none !important; padding: 0 !important; border-radius: 0;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.sync::before, .status-chip::before, .lane-state::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none;
+}
+.tab .count { background: none; color: var(--bad); padding: 0; font-size: 0.8rem; }
+
+/* The status line: the run's state, at the foot of every tab. The top bar's backdrop-filter would
+   make it the containing block of anything fixed inside it, so the bar goes solid. */
+.topbar { backdrop-filter: none; background: var(--bg); }
+.run-status {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; min-height: 30px;
+  padding: 0 var(--gutter) !important; border-top: 1px solid var(--line);
+  background: var(--surface) !important; font: 600 0.8rem var(--font-num); color: var(--text-2);
+}
+.run-status::after { content: "multi-mp3"; margin-left: auto; color: var(--text-3); font-weight: 400; }
+.run-bar { bottom: 30px; }
+.player { bottom: 0; }
+
+/* Rows: hairlines, tighter, buttons as text until pointed at. */
+.link-row, .lib-row, .pl-line { padding: 8px 0; }
+.link-label { font-size: 0.95rem !important; }
+.btn { border-radius: 3px; min-height: 32px; }
+.lib-actions .btn, .report-head .btn { background: transparent; border-color: transparent; color: var(--text-2); }
+.lib-actions .btn:hover { border-color: var(--line-strong); color: var(--text); }
+.lib-actions .btn-ghost-danger { color: var(--bad); }
+.cover { width: 36px; height: 36px; border-radius: 3px; }
+.lib-row { grid-template-columns: 36px minmax(0, 1fr) minmax(120px, 200px) auto; }
+.lib-name { font-size: 0.95rem; }
+.lib-meta { font-size: 0.8rem; }
+.lib-meta .num, .pl-sub .num { font-size: 1em; }
+
+/* Bars become a 2px rule. */
+.bar, .bar .fill { height: 2px; border-radius: 0; }
+.progress .num { font-size: 0.8rem; }
+
+/* Live lanes: the provider is a ruled heading, not a block. */
+.lane + .lane { margin-top: 20px; }
+.lane-head { border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.lane-toggle { font-size: 1rem; }
+.trk { padding: 3px 4px; font-size: 0.86rem; }
+
+/* Panels that were filled boxes become ruled sections. */
+.report, .queue { background: none; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); border-radius: 0; padding: 12px 0; }
+.pl-log-pane, .run-log pre { border-radius: 3px; }
+.table th { font-size: 0.75rem; }
+.table td { padding: 7px 12px 7px 0; }
+
+/* The playlist page: a ledger of files. */
+.pl-page-head .cover { width: 88px; height: 88px; }
+.song { padding: 3px 4px; border-radius: 0; }
+.song-title { font-size: 0.92rem; }
+
+@media (max-width: 760px) {
+  .run-status { justify-content: flex-start; }
+  .topbar-inner { padding-top: 6px; }
+  .chip { border-radius: 3px; }
+  .lib-row { grid-template-columns: 36px minmax(0, 1fr); row-gap: 6px; }
+  .lib-row .progress { grid-column: 2 / -1; }
+  .lib-row .lib-actions { grid-column: 2 / -1; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .lib-actions .btn { flex: none; padding: 0 10px; }
+  .link-row .sync { grid-row: 2; }
+}
