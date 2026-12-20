@@ -243,6 +243,7 @@ comparison page and `today/`. The rounds so far:
 | Round | Area | Published page |
 |---|---|---|
 | `design-archive/2026-12-18-web-ui/` | The whole web UI: every tab, the playlist page, the dialog | https://claude.ai/artifact/PrPkpFUuPxtNYejtKuX83x (picked: A · Tidy) |
+| `design-archive/2026-12-20-new-screens/` | Eight new pieces the backlog's decisions need (playlist page, matches, History, add link, first run, run bar, Run buttons, Live's ending), on A · Tidy; the standard pick page (`data.js`, `scripts/shoot.mjs`) | https://claude.ai/artifact/J155EXx9AWcJ9deJdjJz41 (picked: Claude's pick on all eight) |
 
 ### Read first
 
