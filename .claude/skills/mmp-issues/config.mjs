@@ -56,12 +56,17 @@ export const DEVICE_CHECKED_LABEL = ['device:checked', '0e8a16', 'Seen working o
 
 // What blocked-sheet.mjs needs to write "What is blocked, and by what" into an issue. All optional.
 export const BLOCKED = {
-  issue: null,                                                  // the sheet's own issue; label it status:dashboard so it lists nothing about itself
+  issue: null,
   owner: 'the owner',
-  who: { 'who:claude': 'Claude', 'who:you': 'the owner', 'who:together': 'together (a real device or an account)' },
-  issues: {},                                                   // issues that stand for a step outside the code: { 12: 'the store account (#12)' }
-  causes: [],                                                   // the same, read from a "Blocked by …" line: [{ re: 'app store connect', is: 'the store account (#12)' }]
-  labels: {},                                                   // labels that block by themselves: { 'post-launch': 'the launch' }
+  who: { 'who:claude': 'Claude', 'who:you': 'the owner', 'who:together': 'together (the iPhone, a real run or an account)' },
+  issues: {},
+  causes: [],
+  labels: {},
+  // The board's "Blocked on" columns, made for this repo: what really holds its work back.
+  field: true,
+  options: [],
+  on: {},
+  generic: { device: ['The iPhone or a real run', 'who:together: the iPhone through CopyTrans and Apple Music, a real download run, or the owner\'s accounts.'] },
 };
 
 // Milestones, in the order a sprint works them. The key is what an issues file says after
