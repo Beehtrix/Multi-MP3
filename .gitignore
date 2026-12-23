@@ -13,3 +13,8 @@ __pycache__/
 *.egg-info/
 # spotipy's token cache, should anything ever write one
 /.cache
+# Each computer's own Claude Code settings (this one holds the path to docs/claude-memory)
+.claude/settings.local.json
+# playwright-cli session folders and research scratch: `git add -A` in a sprint must not pick them up
+.playwright-cli/
+.research/
