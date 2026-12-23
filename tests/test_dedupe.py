@@ -1,3 +1,6 @@
+from pathlib import Path
+
+import pytest
 from mutagen.id3 import ID3, TALB, TIT2, TRCK
 
 from src.dedupe import DoneIndex, copy_track
@@ -56,3 +59,39 @@ def test_done_index_follows_moved_files(tmp_path):
     old.rename(new)
     idx.moved(old, new)
     assert idx.find("soundcloud", "111") == new
+
+
+def test_copy_track_cleans_up_the_partial_copy_when_copying_fails(tmp_path, monkeypatch):
+    import src.dedupe as dedupe
+
+    src_file = tmp_path / "A" / "0001 U - Song.mp3"
+    src_file.parent.mkdir()
+    src_file.write_bytes(b"source")
+    dst = tmp_path / "B" / "(0001) Song.mp3"
+
+    def fail_after_partial(source, target):
+        Path(target).write_bytes(b"part")
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(dedupe.shutil, "copy2", fail_after_partial)
+    with pytest.raises(OSError):
+        copy_track(src_file, dst, {"TALB": "Second Playlist"})
+    assert not dst.exists()
+    assert not list(dst.parent.glob(".*copying"))          # no partial temp file lingers
+
+
+def test_done_index_drop_stops_trusting_a_source(tmp_path):
+    store = StateStore(tmp_path)
+    st = store.open("soundcloud", "https://soundcloud.com/a/sets/one")
+    st.update_meta(folder="One")
+    st.sync_tracks([{"key": "111", "index": 1, "id": "111"}])
+    f = tmp_path / "One" / "0001 x.mp3"
+    f.parent.mkdir()
+    f.write_bytes(b"x")
+    st.mark("111", DONE, file=f)
+    idx = DoneIndex(StateStore(tmp_path))
+    assert idx.find("soundcloud", "111") == f
+
+    idx.drop("soundcloud", "111")
+    assert idx.find("soundcloud", "111") is None
+    idx.drop("soundcloud", "111")                          # dropping twice is a no-op
