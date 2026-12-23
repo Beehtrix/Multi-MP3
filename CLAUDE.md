@@ -25,6 +25,10 @@ own save path (`src/links.py`, which preserves comments and blank lines).
   history out of existing comments when editing near them.
 - Match the surrounding code: type hints, `pathlib`, f-strings, emoji-prefixed
   log lines (`✅ ⚠️ 💥 🔁 ⏳`) in *logs* (never in UI chrome — see Design system).
+- Claude's memory is in the repo, one folder per person: `docs/claude-memory/<login>/`.
+  If this session's memory folder is anywhere else, say so and offer the set-up in
+  [docs/claude-memory/README.md](docs/claude-memory/README.md). The repo is public: nothing
+  private goes in it.
 
 ## Running it
 
