@@ -785,7 +785,7 @@ class YtDlpEngine:
         try:
             path = copy_track(src, target_dir / (plan.name or src.name), plan.tags)
         except Exception as e:
-            self.done_index.drop(self.provider, item.entry.get("id"))
+            self.done_index.drop(self.provider, item.entry.get("id"), src)
             self.logger.warning(f"⚠️ Couldn't copy {src.name}, downloading instead: {e}")
             return False
         self._start_playlist(pl)

@@ -92,6 +92,18 @@ def test_done_index_drop_stops_trusting_a_source(tmp_path):
     idx = DoneIndex(StateStore(tmp_path))
     assert idx.find("soundcloud", "111") == f
 
-    idx.drop("soundcloud", "111")
+    idx.drop("soundcloud", "111", f)
     assert idx.find("soundcloud", "111") is None
-    idx.drop("soundcloud", "111")                          # dropping twice is a no-op
+    idx.drop("soundcloud", "111", f)                       # dropping twice is a no-op
+
+
+def test_a_source_renamed_during_the_copy_is_still_trusted(tmp_path):
+    # Another playlist's tidying can rename the file between find() and the copy.
+    old, new = tmp_path / "One" / "0001 x.mp3", tmp_path / "One" / "(0001) x.mp3"
+    new.parent.mkdir()
+    new.write_bytes(b"x")
+    idx = DoneIndex(StateStore(tmp_path))
+    idx.add("soundcloud", "111", old)
+    idx.moved(old, new)
+    idx.drop("soundcloud", "111", old)                     # the copy of the old name failed
+    assert idx.find("soundcloud", "111") == new
